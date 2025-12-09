@@ -1,0 +1,23 @@
+{% extends 'base.html' %}
+
+{% block title %}
+  Add new book
+{% endblock %}
+
+{% block content %}
+  <div class="container">
+    <h1 class="text-center mb-4">Add new book</h1>
+    {% if user.is_authenticated and perms.library.add_book %}
+      <form method="post">
+        {% csrf_token %}
+        {{ form.title }}<br />
+        {{ form.author }}<br />
+        {{ form.description }}<br />
+        {% if error %}
+          <div class="alert alert-danger mt-3">{{ error }}</div>
+        {% endif %}
+        <button class="btn btn-success" type="submit">Save</button>
+      </form>
+    {% endif %}
+  </div>
+{% endblock %}

@@ -1,0 +1,39 @@
+{% extends 'base.html' %}
+
+{% block title %}
+  Home page
+{% endblock %}
+
+{% block content %}
+
+  <h1 class="main-title" style="text-align: center;margin-top: 20px;margin-bottom: 20px;background-color: rgba(222, 184, 135, 0.63);padding-top: 10px;
+    padding-bottom: 10px;">Library Books</h1>
+
+  <form method="GET" class="mb-4 d-flex justify-content-center align-items-center gap-2">
+    <input type="text" name="search" placeholder="Search by title..." value="{{ request.GET.search|default_if_none:'' }}" class="bg-light border rounded p-2 w-50" />
+    <button type="submit" class="bg-light border rounded p-2">Search</button>
+    <select class="bg-light border rounded p-2" name="sort" onchange="this.form.submit()">
+      <option value="">Sort by</option>
+      <option value="date_added" {% if request.GET.sort == "date_added" %}selected{% endif %}>Date Created 0-9</option>
+      <option value="-date_added" {% if request.GET.sort == "-date_added" %}selected{% endif %}>Date Created 9-0</option>
+      <option value="author" {% if request.GET.sort == "author" %}selected{% endif %}>Author A-Z</option>
+      <option value="-author" {% if request.GET.sort == "-author" %}selected{% endif %}>Author Z-A</option>
+    </select>
+  </form>
+
+  <div class="container" style="padding-left: 100px;
+    padding-right: 100px;">
+    {% for book in books %}
+      {% with i=forloop.counter %}
+        <a class="text-decoration-none" href="{% url 'more-book' book.id %}">
+          <div class="book-item mb-4 mt-4 p-4 border rounded shadow" id="books_card" style="background-color: rgba(158, 86, 35, 0.89);
+    color: whitesmoke;">
+            <h2>{{ i }}. {{ book.title }}</h2>
+          </div>
+        </a>
+      {% endwith %}
+    {% empty %}
+      <h3 class="text-center">There are no books available</h3>
+    {% endfor %}
+  </div>
+{% endblock %}

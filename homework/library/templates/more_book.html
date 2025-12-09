@@ -1,0 +1,26 @@
+{% extends 'base.html' %}
+
+{% block title %}
+  More about book
+{% endblock %}
+
+{% block content %}
+  <div class="container">
+    <h1 class="text-center mb-4">{{ book.title }}</h1>
+    <h4 class="mt-4">Author: <strong>{{ book.author }}</strong></h4>
+    <h6>Book description:</h6>
+    <h6>{{ book.description }}</h6>
+    <p class="text-right">Added on: {{ book.date_added }}</p>
+    <hr />
+
+    <div class="flex-column gap-2">
+      {% if user.is_authenticated and perms.library.delete_book %}
+        <a href="{% url 'delete-book' book.id %}" class="btn btn-danger">Delete</a>
+      {% endif %}
+      {% if user.is_authenticated and perms.library.change_book %}
+        <a href="{% url 'update-book' book.id %}" class="btn btn-warning">Edit</a>
+      {% endif %}
+      <a href="{% url 'home' %}" class="btn btn-success">Return</a>
+    </div>
+  </div>
+{% endblock %}

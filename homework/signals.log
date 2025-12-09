@@ -1,0 +1,17 @@
+[2025-12-09 18:26:19,858] INFO signals: Created book: fdbf
+[2025-12-09 18:26:35,467] INFO signals: Updated book: h
+[2025-12-09 18:26:42,686] INFO signals: Deleted book: h
+[2025-12-09 18:26:45,864] INFO signals: User logged out: admin
+[2025-12-09 18:26:54,655] INFO signals: User logged in: admin
+[2025-12-09 18:26:56,258] INFO signals: User logged in: admin
+[2025-12-09 18:50:40,553] INFO signals: User logged out: admin
+[2025-12-09 18:51:01,319] INFO signals: User logged in: admin
+[2025-12-09 18:54:37,350] INFO signals: User logged in: reader_new
+[2025-12-09 18:59:47,112] INFO signals: User logged in: admin
+[2025-12-09 19:01:35,155] INFO signals: User logged in: some_reader
+[2025-12-09 19:01:55,957] INFO signals: User logged out: some_reader
+[2025-12-09 19:02:43,306] INFO signals: User logged in: new_editor
+[2025-12-09 19:03:10,962] INFO signals: Updated book: dfsd
+[2025-12-09 19:03:16,638] INFO signals: User logged out: new_editor
+[2025-12-09 19:05:03,075] INFO signals: User logged in: manager3
+[2025-12-09 19:06:12,436] INFO signals: User logged out: manager3

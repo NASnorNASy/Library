@@ -1,0 +1,24 @@
+body {
+    background-color: rgb(207, 163, 119);
+    color: black;
+
+}
+
+.container {
+    padding-left: 100px;
+    padding-right: 100px;
+}
+
+#books_card {
+    background-color: rgba(158, 86, 35, 0.89);
+    color: whitesmoke;
+}
+
+.main-title {
+    text-align: center;
+    margin-top: 20px;
+    margin-bottom: 20px;
+    background-color: rgba(222, 184, 135, 0.63);
+    padding-top: 10px;
+    padding-bottom: 10px;
+}
